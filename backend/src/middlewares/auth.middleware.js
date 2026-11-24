@@ -28,8 +28,9 @@ function auth(req, res, next) {
 }
 
 function requireRole(role) {
+  const roles = Array.isArray(role) ? role : [role];
   return (req, res, next) => {
-    if (!req.user || req.user.role !== role) {
+    if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({
         mensaje: 'No tienes permisos para realizar esta acción'
       });

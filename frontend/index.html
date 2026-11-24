@@ -6,29 +6,55 @@
 <title>MRP Industrial</title>
 <style>
 :root{
-  --bg:#f6f7f9;
-  --fg:#1d2330;
-  --card:#fff;
-  --bd:#dde1e8;
-  --ac:#1f6feb;
-  --ac-hover:#1959c8;
-  --bad:#c62828;
-  --mut:#6b7280
+  --bg:#f4f6f8;
+  --fg:#1f2937;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --bd:#e5e7eb;
+  --ac:#2563eb;
+  --ac-hover:#1d4ed8;
+  --ac-soft:#eff6ff;
+  --bad:#dc2626;
+  --bad-soft:#fef2f2;
+  --ok:#059669;
+  --ok-soft:#ecfdf5;
+  --warn:#b45309;
+  --warn-soft:#fffbeb;
+  --radius:12px;
+  --shadow:0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-hover:0 4px 12px rgba(0,0,0,0.10);
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#12151c;
-    --fg:#e6e9ef;
-    --card:#1b1f29;
-    --bd:#2d3342;
-    --ac:#5b9dff;
-    --ac-hover:#4a8ee0;
-    --bad:#ff6b6b;
-    --mut:#9aa3b2
+    --bg:#0f172a;
+    --fg:#f1f5f9;
+    --muted:#94a3b8;
+    --card:#1e293b;
+    --bd:#334155;
+    --ac:#3b82f6;
+    --ac-hover:#60a5fa;
+    --ac-soft:#1e3a8a;
+    --bad:#f87171;
+    --bad-soft:#450a0a;
+    --ok:#34d399;
+    --ok-soft:#064e3b;
+    --warn:#fbbf24;
+    --warn-soft:#451a03;
+    --shadow:0 1px 3px rgba(0,0,0,0.3);
+    --shadow-hover:0 4px 12px rgba(0,0,0,0.4);
   }
 }
 *{box-sizing:border-box}
-body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  background:var(--bg);
+  color:var(--fg);
+  -webkit-font-smoothing:antialiased
+}
 
 /* Cabecera */
 header{
@@ -37,78 +63,101 @@ header{
   background:var(--card);
   display:flex;
   align-items:center;
-  gap:12px
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:var(--shadow)
 }
-h1{margin:0;font-size:18px;font-weight:600}
+h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-0.01em;color:var(--fg)}
 
 /* Layout principal */
 main{
-  padding:24px;
-  max-width:1200px;
+  padding:32px 24px;
+  max-width:1280px;
   margin:0 auto;
   display:flex;
   flex-direction:column;
-  align-items:center
+  align-items:center;
+  gap:24px
 }
 
 /* Tarjetas */
 .card{
   background:var(--card);
   border:1px solid var(--bd);
-  border-radius:10px;
-  padding:20px 24px;
-  margin-bottom:20px;
+  border-radius:var(--radius);
+  padding:24px;
   width:100%;
-  box-shadow:0 2px 8px rgba(0,0,0,0.04)
+  box-shadow:var(--shadow)
 }
-h2{font-size:16px;margin:0 0 14px;color:var(--fg)}
+.card + .card{margin-top:16px}
+h2{
+  font-size:17px;
+  margin:0 0 16px;
+  color:var(--fg);
+  font-weight:700;
+  letter-spacing:-0.01em
+}
+h3{
+  font-size:15px;
+  margin:0 0 12px;
+  color:var(--fg);
+  font-weight:600
+}
 
 /* Tarjeta de login centrada */
 #loginCard{
   max-width:420px;
-  margin:40px auto 0;
-  padding:28px 24px;
-  text-align:center
+  margin:60px auto 0;
+  padding:32px 28px;
+  text-align:center;
+  border-radius:16px;
+  box-shadow:var(--shadow-hover)
 }
-#loginCard h2{text-align:center;margin-bottom:20px}
-#loginCard form{
-  display:flex;
-  flex-direction:column;
-  gap:12px
-}
+#loginCard h2{text-align:center;margin:0 0 24px;font-size:20px}
+#loginCard form{display:flex;flex-direction:column;gap:16px}
+#loginCard .campo{text-align:left;display:flex;flex-direction:column;gap:6px}
 #loginCard label{
   display:block;
-  text-align:left;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:600;
-  margin-bottom:4px;
-  color:var(--fg)
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.05em
 }
 #loginCard input[type="email"],
 #loginCard input[type="password"]{
   width:100%;
-  padding:10px;
+  padding:10px 12px;
   box-sizing:border-box;
   background:var(--bg);
   color:var(--fg);
   border:1px solid var(--bd);
-  border-radius:6px
+  border-radius:8px;
+  font:inherit;
+  transition:border-color 0.15s,box-shadow 0.15s
+}
+#loginCard input:focus{
+  outline:none;
+  border-color:var(--ac);
+  box-shadow:0 0 0 3px var(--ac-soft)
 }
 #loginCard button[type="submit"]{
   width:100%;
-  padding:10px;
+  padding:12px;
   margin-top:4px;
   font-size:15px;
   background:var(--ac);
   color:#fff;
   border:0;
-  border-radius:6px;
+  border-radius:8px;
   cursor:pointer;
-  font-weight:600
+  font-weight:700;
+  transition:background 0.2s,transform 0.1s
 }
-#loginCard button[type="submit"]:hover{
-  background:var(--ac-hover)
-}
+#loginCard button[type="submit"]:hover{background:var(--ac-hover)}
+#loginCard button[type="submit"]:active{transform:translateY(-1px)}
 #loginCard button[type="submit"]:focus{
   outline:2px solid var(--ac);
   outline-offset:2px
@@ -195,34 +244,93 @@ button:focus{
   min-width:140px
 }
 
-/* Mensajes */
-.mut{color:var(--mut)}
-.err{
-  color:var(--bad);
-  margin-top:8px;
-  padding:8px;
-  border:1px solid var(--bad);
-  border-radius:6px;
-  background:rgba(198,40,40,0.08)
+/* Texto de ayuda */
+.mut{color:var(--muted);font-size:13px}
+
+/* Barra de búsqueda */
+.barra-busqueda{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+  align-items:center
 }
-.ok{
-  color:var(--ac);
-  margin-top:8px;
-  padding:8px;
-  border:1px solid var(--ac);
-  border-radius:6px;
-  background:rgba(31,111,235,0.08)
+.barra-busqueda input{
+  width:min(100%,360px);
+  padding:9px 12px;
+  background:var(--bg);
+  color:var(--fg);
+  border:1px solid var(--bd);
+  border-radius:8px;
+  font:inherit;
+  transition:border-color 0.15s,box-shadow 0.15s
+}
+.barra-busqueda input:focus{
+  outline:none;
+  border-color:var(--ac);
+  box-shadow:0 0 0 3px var(--ac-soft)
+}
+.barra-busqueda select{
+  padding:9px 12px;
+  min-width:150px;
+  background:var(--bg);
+  color:var(--fg);
+  border:1px solid var(--bd);
+  border-radius:8px;
+  font:inherit;
+  cursor:pointer
+}
+.barra-busqueda select:focus{
+  outline:none;
+  border-color:var(--ac);
+  box-shadow:0 0 0 3px var(--ac-soft)
 }
 
-/* Estados MRP */
-.estado{
-  font-weight:600
+/* Formulario de demandas (reorganizado, alineado y responsive) */
+.form-demanda{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  margin-bottom:16px;
+  padding:16px;
+  background:var(--bg);
+  border:1px solid var(--bd);
+  border-radius:10px
 }
-.estado-atrasada{
-  color:var(--bad)
+.form-demanda .campo{
+  display:flex;
+  flex-direction:column;
+  gap:5px
 }
-.estado-atiempo{
-  color:var(--ok)
+.form-demanda label{
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.05em
+}
+.form-demanda select,
+.form-demanda input[type="number"]{
+  width:100%;
+  min-width:110px;
+  padding:9px 12px;
+  background:var(--card);
+  color:var(--fg);
+  border:1px solid var(--bd);
+  border-radius:8px;
+  font:inherit
+}
+.form-demanda select:focus,
+.form-demanda input[type="number"]:focus{
+  outline:none;
+  border-color:var(--ac);
+  box-shadow:0 0 0 3px var(--ac-soft)
+}
+.form-demanda button{
+  padding:9px 18px;
+  font-size:14px;
+  min-width:140px
 }
 </style>
 </head>

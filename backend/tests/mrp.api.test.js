@@ -45,6 +45,6 @@ test('POST /api/mrp/run - Bicicleta debe calcular 40, 40 y 25', async () => {
       
     }
   } else {
-    console.log('⚠️ Test de cálculo omitido: Asegurate de tener datos en la BD para la BICI');
+    console.log(' Test de cálculo omitido: Asegurate de tener datos en la BD para la BICI');
   }
 });
