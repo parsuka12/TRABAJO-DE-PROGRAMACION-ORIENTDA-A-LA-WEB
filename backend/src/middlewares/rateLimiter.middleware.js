@@ -8,7 +8,7 @@ const apiLimiter = rateLimit({
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 5,
+  limit: 5,
   message: { mensaje: 'Demasiados intentos de login. Bloqueado por 15 minutos.' }
 });
 

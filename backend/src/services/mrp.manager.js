@@ -33,7 +33,8 @@ const procesarMrp = async (horizonte, filtroArticulo = null) => {
       total_ordenes: totalOrdenes,
       ordenes_compra: ordenesCompra,
       ordenes_produccion: ordenesProduccion,
-      ordenes_atrasadas: ordenesAtrasadas
+      ordenes_atrasadas: ordenesAtrasadas,
+      unidades_totales:resultado.ordenes.reduce((acumulador,orden)=>acumulador+orden.qty,0 ),
     },
     demanda_utilizada: demandaFiltrada
   };
