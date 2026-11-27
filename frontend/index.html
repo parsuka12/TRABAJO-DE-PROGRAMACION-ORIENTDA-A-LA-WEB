@@ -6,51 +6,55 @@
 <title>MRP Industrial</title>
 <style>
 :root{
-  --bg:#f4f6f8;
-  --fg:#1f2937;
-  --muted:#6b7280;
-  --card:#ffffff;
-  --bd:#e5e7eb;
-  --ac:#2563eb;
-  --ac-hover:#1d4ed8;
-  --ac-soft:#eff6ff;
-  --bad:#dc2626;
-  --bad-soft:#fef2f2;
-  --ok:#059669;
-  --ok-soft:#ecfdf5;
-  --warn:#b45309;
-  --warn-soft:#fffbeb;
+  --bg:#eef1ea;
+  --fg:#1e3345;
+  --muted:#5b6b78;
+  --card:#faf8f3;
+  --bd:#d6cfc0;
+  --ac:#476985;
+  --ac-hover:#36536b;
+  --ac-soft:rgba(71,105,133,0.16);
+  --brand:#1a4560;
+  --brand-dark:#12354a;
+  --bad:#a33a2f;
+  --bad-soft:#fdf1ef;
+  --ok:#2d6a4f;
+  --ok-soft:#edf7f2;
+  --warn:#9a5b13;
+  --warn-soft:#fef6ea;
   --radius:12px;
-  --shadow:0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
-  --shadow-hover:0 4px 12px rgba(0,0,0,0.10);
+  --shadow:0 2px 8px rgba(18,53,74,0.07), 0 1px 2px rgba(18,53,74,0.05);
+  --shadow-hover:0 6px 16px rgba(18,53,74,0.12);
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#0f172a;
+    --bg:#0e2230;
     --fg:#f1f5f9;
-    --muted:#94a3b8;
-    --card:#1e293b;
-    --bd:#334155;
-    --ac:#3b82f6;
-    --ac-hover:#60a5fa;
-    --ac-soft:#1e3a8a;
+    --muted:#9dbacb;
+    --card:#153042;
+    --bd:#274a61;
+    --ac:#5c85a6;
+    --ac-hover:#739cbe;
+    --ac-soft:rgba(115,156,190,0.2);
+    --brand:#1a4560;
+    --brand-dark:#0e2230;
     --bad:#f87171;
     --bad-soft:#450a0a;
-    --ok:#34d399;
+    --ok:#4ade80;
     --ok-soft:#064e3b;
     --warn:#fbbf24;
     --warn-soft:#451a03;
-    --shadow:0 1px 3px rgba(0,0,0,0.3);
-    --shadow-hover:0 4px 12px rgba(0,0,0,0.4);
+    --shadow:0 2px 10px rgba(0,0,0,0.28);
+    --shadow-hover:0 6px 18px rgba(0,0,0,0.38);
   }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  font-size:14px;
-  line-height:1.5;
+  font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;
+  font-size:15px;
+  line-height:1.55;
   background:var(--bg);
   color:var(--fg);
   -webkit-font-smoothing:antialiased
@@ -58,9 +62,10 @@ body{
 
 /* Cabecera */
 header{
-  padding:16px 24px;
-  border-bottom:1px solid var(--bd);
-  background:var(--card);
+  padding:16px 28px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  background:linear-gradient(90deg,var(--brand-dark),var(--brand));
+  color:#fff;
   display:flex;
   align-items:center;
   gap:12px;
@@ -69,7 +74,7 @@ header{
   z-index:10;
   box-shadow:var(--shadow)
 }
-h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-0.01em;color:var(--fg)}
+h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-0.01em;color:#fff}
 
 /* Layout principal */
 main{
@@ -82,130 +87,287 @@ main{
   gap:24px
 }
 
+#appContent{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:24px
+}
+
 /* Tarjetas */
 .card{
   background:var(--card);
   border:1px solid var(--bd);
   border-radius:var(--radius);
-  padding:24px;
+  padding:26px 28px;
   width:100%;
-  box-shadow:var(--shadow)
+  box-shadow:var(--shadow);
+  transition:box-shadow 0.18s ease
 }
-.card + .card{margin-top:16px}
+.card:hover{
+  box-shadow:var(--shadow-hover)
+}
+.card + .card{margin-top:0}
 h2{
-  font-size:17px;
-  margin:0 0 16px;
+  font-size:20px;
+  margin:0 0 14px;
   color:var(--fg);
   font-weight:700;
-  letter-spacing:-0.01em
+  letter-spacing:-0.015em
 }
 h3{
-  font-size:15px;
-  margin:0 0 12px;
+  font-size:16px;
+  margin:20px 0 12px;
   color:var(--fg);
   font-weight:600
 }
 
-/* Tarjeta de login centrada */
+/* ===== Login (diseño de dos paneles, escala amplia y estética) ===== */
 #loginCard{
-  max-width:420px;
-  margin:60px auto 0;
-  padding:32px 28px;
-  text-align:center;
-  border-radius:16px;
-  box-shadow:var(--shadow-hover)
+  --l-azul:#1a4560;
+  --l-azul-osc:#12354a;
+  --l-crema:#e9e4d9;
+  --l-tinta:#1e3345;
+  --l-suave:#5b6b78;
+  --l-boton:#476985;
+  --l-boton-h:#3b5a74;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  font-family:"Segoe UI",system-ui,-apple-system,sans-serif
 }
-#loginCard h2{text-align:center;margin:0 0 24px;font-size:20px}
-#loginCard form{display:flex;flex-direction:column;gap:16px}
-#loginCard .campo{text-align:left;display:flex;flex-direction:column;gap:6px}
-#loginCard label{
-  display:block;
-  font-size:12.5px;
+#loginCard[hidden]{display:none}
+
+.login-marca{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:48px 60px;
+  color:#fff;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.07) 0 30%, transparent 30%),
+    linear-gradient(180deg,var(--l-azul),var(--l-azul-osc))
+}
+.login-logo{
+  display:flex;
+  align-items:center;
+  gap:14px;
   font-weight:600;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:0.05em
+  font-size:19px;
+  letter-spacing:-0.01em
 }
-#loginCard input[type="email"],
-#loginCard input[type="password"]{
+.login-logo-m{
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  background:#d9d0bd;
+  color:var(--l-azul-osc);
+  font-weight:700;
+  font-size:19px
+}
+.login-texto{
+  margin:auto 0;
+  max-width:42rem
+}
+.login-titular{
+  margin:0 0 16px;
+  font-size:44px;
+  line-height:1.12;
+  font-weight:700;
+  letter-spacing:-0.025em
+}
+.login-bajada{
+  margin:0 0 44px;
+  font-size:17px;
+  line-height:1.6;
+  color:#c4d8e5
+}
+.login-texto svg{
+  display:block;
+  width:min(100%, 520px);
+  height:auto;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,0.24))
+}
+.login-pie{
+  margin:0;
+  font-size:14px;
+  color:#9dbacb
+}
+
+.login-form{
+  display:grid;
+  place-items:center;
+  padding:48px 52px;
+  background:var(--l-crema);
+  color:var(--l-tinta)
+}
+.login-form form{
+  display:grid;
+  gap:22px;
+  width:min(100%, 32rem)
+}
+.login-form h2{
+  margin:0;
+  font-size:34px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  color:var(--l-tinta)
+}
+.login-sub{
+  margin:-6px 0 6px;
+  font-size:16px;
+  line-height:1.55;
+  color:var(--l-suave)
+}
+.login-campo{
+  display:grid;
+  gap:8px
+}
+.login-campo label{
+  font-size:15.5px;
+  font-weight:600
+}
+#loginCard .login-campo input{
   width:100%;
-  padding:10px 12px;
-  box-sizing:border-box;
-  background:var(--bg);
-  color:var(--fg);
-  border:1px solid var(--bd);
-  border-radius:8px;
+  padding:15px 17px;
   font:inherit;
-  transition:border-color 0.15s,box-shadow 0.15s
+  font-size:16.5px;
+  background:#f6f3ed;
+  color:var(--l-tinta);
+  border:1px solid #cfc7b6;
+  border-radius:9px;
+  transition:border-color 0.15s, box-shadow 0.15s, background-color 0.15s
 }
-#loginCard input:focus{
-  outline:none;
-  border-color:var(--ac);
-  box-shadow:0 0 0 3px var(--ac-soft)
+#loginCard .login-campo input:hover{
+  background:#fbf9f5;
+  border-color:#bfb5a1
 }
-#loginCard button[type="submit"]{
+#loginCard .login-campo input::placeholder{
+  color:#8b96a0
+}
+#loginCard .login-campo input:focus-visible,
+#loginCard .login-boton:focus-visible{
+  outline:2px solid var(--l-boton);
+  outline-offset:2px
+}
+#loginCard .login-campo input:focus-visible{
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(71,105,133,0.18)
+}
+#loginCard .login-boton{
   width:100%;
-  padding:12px;
-  margin-top:4px;
-  font-size:15px;
-  background:var(--ac);
+  margin-top:8px;
+  padding:16px 20px;
+  font:inherit;
+  font-size:16.5px;
+  font-weight:600;
+  background:var(--l-boton);
   color:#fff;
   border:0;
-  border-radius:8px;
+  border-radius:9px;
   cursor:pointer;
-  font-weight:700;
-  transition:background 0.2s,transform 0.1s
+  box-shadow:0 3px 8px rgba(18,53,74,0.2);
+  transition:background-color 0.15s, transform 0.12s, box-shadow 0.15s
 }
-#loginCard button[type="submit"]:hover{background:var(--ac-hover)}
-#loginCard button[type="submit"]:active{transform:translateY(-1px)}
-#loginCard button[type="submit"]:focus{
-  outline:2px solid var(--ac);
-  outline-offset:2px
+#loginCard .login-boton:hover{
+  background:var(--l-boton-h);
+  box-shadow:0 5px 14px rgba(18,53,74,0.26)
+}
+#loginCard .login-boton:active{
+  transform:translateY(1px)
+}
+#loginMsg{
+  min-height:1.4em;
+  margin:0;
+  font-size:14.5px;
+  font-weight:500
+}
+#loginCard #loginMsg.err{color:#a33a2f}
+#loginCard #loginMsg.ok{color:#2d6a4f}
+
+@media (max-width:760px){
+  #loginCard{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}
+  .login-marca{padding:24px;gap:14px}
+  .login-texto{margin:0}
+  .login-titular{font-size:24px;margin-bottom:6px}
+  .login-bajada,.login-texto svg,.login-pie{display:none}
+  .login-form{padding:28px 20px}
 }
 
 /* Tablas responsivas */
 .tabla-contenedor{
   overflow-x:auto;
+  margin-top:14px;
+  border:1px solid var(--bd);
+  border-radius:10px;
+  background:var(--card)
+}
+#listaDemandas table{
+  border-collapse:collapse;
+  width:100%;
+  font-size:13.5px;
+  min-width:520px;
   margin-top:12px;
   border:1px solid var(--bd);
-  border-radius:8px
+  border-radius:10px;
+  overflow:hidden
 }
 table{
   border-collapse:collapse;
   width:100%;
-  font-size:12px;
+  font-size:13.5px;
   min-width:600px
 }
 th,td{
   border:1px solid var(--bd);
-  padding:8px 10px;
-  text-align:left
+  padding:10px 13px;
+  text-align:left;
+  vertical-align:middle
 }
 th{
-  background:var(--bg);
+  background:var(--brand);
+  color:#e9e4d9;
   font-weight:600;
   text-transform:uppercase;
-  font-size:11px;
-  letter-spacing:0.04em;
-  color:var(--mut)
+  font-size:11.5px;
+  letter-spacing:0.05em;
+  border-color:var(--brand-dark)
+}
+tbody tr:nth-child(even){
+  background:rgba(26,69,96,0.03)
 }
 tbody tr:hover{
-  background:rgba(31,111,235,0.06)
+  background:var(--ac-soft)
 }
 
 /* Inputs y selects generales */
 input,select{
-  background:var(--bg);
+  background:#f6f3ed;
   color:var(--fg);
   border:1px solid var(--bd);
-  border-radius:6px;
-  padding:8px 10px;
-  font:inherit
+  border-radius:8px;
+  padding:9px 12px;
+  font:inherit;
+  transition:border-color 0.15s, box-shadow 0.15s, background-color 0.15s
+}
+@media(prefers-color-scheme:dark){
+  input,select{background:var(--brand-dark)}
+}
+input:focus,select:focus{
+  outline:none;
+  border-color:var(--ac);
+  box-shadow:0 0 0 3px var(--ac-soft)
 }
 
 /* Input numérico de stock en tablas: ancho fijo 90px */
 input.stock-input{
-  width:90px
+  width:90px;
+  padding:6px 8px;
+  text-align:right
 }
 
 /* Botones generales */
@@ -213,41 +375,66 @@ button{
   background:var(--ac);
   color:#fff;
   border:0;
-  border-radius:6px;
-  padding:8px 14px;
+  border-radius:8px;
+  padding:9px 16px;
   cursor:pointer;
   font-weight:600;
-  font:inherit
+  font:inherit;
+  box-shadow:0 2px 5px rgba(18,53,74,0.14);
+  transition:background-color 0.15s, transform 0.1s, box-shadow 0.15s
 }
 button:hover{
-  background:var(--ac-hover)
+  background:var(--ac-hover);
+  box-shadow:0 4px 10px rgba(18,53,74,0.2)
+}
+button:active{
+  transform:translateY(1px)
 }
 button:focus{
   outline:2px solid var(--ac);
   outline-offset:2px
 }
 
-/* Barra de búsqueda */
-.barra-busqueda{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:12px;
-  align-items:center
+/* Texto de ayuda y mensajes */
+.mut{color:var(--muted);font-size:14px;margin:0 0 14px}
+#msg,#mrpMsg{
+  margin-top:12px;
+  font-size:14px;
+  font-weight:500
 }
-.barra-busqueda input{
-  width:min(100%,320px);
-  padding:8px 10px
+.err{
+  color:var(--bad);
+  background:var(--bad-soft);
+  padding:8px 12px;
+  border-radius:8px;
+  display:inline-block
 }
-.barra-busqueda select{
-  padding:8px 10px;
-  min-width:140px
+.ok{
+  color:var(--ok);
+  background:var(--ok-soft);
+  padding:8px 12px;
+  border-radius:8px;
+  display:inline-block
 }
 
-/* Texto de ayuda */
-.mut{color:var(--muted);font-size:13px}
+/* Badges de estado MRP */
+.estado{
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600
+}
+.estado-atiempo{
+  color:var(--ok);
+  background:var(--ok-soft)
+}
+.estado-atrasada{
+  color:var(--bad);
+  background:var(--bad-soft)
+}
 
-/* Barra de búsqueda */
+/* Barra de búsqueda y controles */
 .barra-busqueda{
   display:flex;
   gap:10px;
@@ -255,35 +442,23 @@ button:focus{
   margin-bottom:16px;
   align-items:center
 }
+.barra-busqueda label{
+  font-weight:600;
+  color:var(--fg);
+  font-size:14px
+}
 .barra-busqueda input{
   width:min(100%,360px);
   padding:9px 12px;
-  background:var(--bg);
-  color:var(--fg);
-  border:1px solid var(--bd);
-  border-radius:8px;
-  font:inherit;
-  transition:border-color 0.15s,box-shadow 0.15s
+  cursor:text
 }
-.barra-busqueda input:focus{
-  outline:none;
-  border-color:var(--ac);
-  box-shadow:0 0 0 3px var(--ac-soft)
+.barra-busqueda input[type="number"]{
+  width:110px
 }
 .barra-busqueda select{
   padding:9px 12px;
-  min-width:150px;
-  background:var(--bg);
-  color:var(--fg);
-  border:1px solid var(--bd);
-  border-radius:8px;
-  font:inherit;
+  min-width:170px;
   cursor:pointer
-}
-.barra-busqueda select:focus{
-  outline:none;
-  border-color:var(--ac);
-  box-shadow:0 0 0 3px var(--ac-soft)
 }
 
 /* Formulario de demandas (reorganizado, alineado y responsive) */
@@ -337,27 +512,56 @@ button:focus{
 <body>
 <header><h1>MRP Industrial · Artículos</h1></header>
 <main>
-  <div class="card" id="loginCard">
-  <h2>Iniciar sesión</h2>
+  <div id="loginCard">
+    <section class="login-marca">
+      <div class="login-logo"><span class="login-logo-m">M</span><span>MRP Industrial</span></div>
 
-  <form onsubmit="iniciarSesion(event)">
-    <p>
-      <label for="loginEmail">Correo electrónico</label>
-      <input id="loginEmail" type="email"
-        placeholder="Correo electrónico" required>
-    </p>
+      <div class="login-texto">
+        <p class="login-titular">Planificación y control de producción</p>
+        <p class="login-bajada">Administra los materiales, consulta el inventario y organiza los requerimientos de producción desde una sola plataforma.</p>
+        <svg viewBox="0 0 240 112" role="img" aria-label="Fábrica y camión de reparto">
+          <circle cx="30" cy="10" r="2" fill="#d9d0bd"/><circle cx="198" cy="30" r="2" fill="#d9d0bd"/>
+          <g fill="none" stroke="#a9c7da" stroke-width="2" stroke-linejoin="round">
+            <path d="M12 100V52l30-18v18l30-18v18l30-18v66z"/>
+            <path d="M24 34V16h12v18"/>
+            <rect x="132" y="62" width="58" height="38"/>
+            <path d="M190 74h16l14 14v12h-30"/>
+          </g>
+          <rect x="22" y="80" width="14" height="20" fill="#d9d0bd"/>
+          <rect x="48" y="80" width="14" height="20" fill="#4a86ad"/>
+          <rect x="74" y="80" width="14" height="20" fill="#d9d0bd"/>
+          <g fill="#12354a" stroke="#a9c7da" stroke-width="2">
+            <circle cx="152" cy="101" r="6"/><circle cx="206" cy="101" r="6"/>
+          </g>
+          <path d="M0 110h240" stroke="#6f93aa" stroke-width="1.5" stroke-dasharray="3 4"/>
+        </svg>
+      </div>
 
-    <p>
-      <label for="loginPassword">Contraseña</label>
-      <input id="loginPassword" type="password"
-        placeholder="Contraseña" required>
-    </p>
+      <p class="login-pie">Sistema de planificación de requerimientos de materiales</p>
+    </section>
 
-    <button type="submit">Ingresar</button>
-  </form>
+    <section class="login-form">
+      <form onsubmit="iniciarSesion(event)">
+        <h2>Bienvenido</h2>
+        <p class="login-sub">Ingresa tus datos para acceder al sistema de planificación industrial.</p>
 
-  <div id="loginMsg"></div>
-</div>
+        <div class="login-campo">
+          <label for="loginEmail">Correo electrónico</label>
+          <input id="loginEmail" type="email" autocomplete="username"
+            placeholder="tu@correo.com" required>
+        </div>
+
+        <div class="login-campo">
+          <label for="loginPassword">Contraseña</label>
+          <input id="loginPassword" type="password" autocomplete="current-password"
+            placeholder="Tu contraseña" required>
+        </div>
+
+        <button class="login-boton" type="submit">Ingresar al sistema</button>
+        <div id="loginMsg" aria-live="polite"></div>
+      </form>
+    </section>
+  </div>
 
 <div id="appContent" hidden>
 
