@@ -12,6 +12,6 @@ ON CONFLICT (codigo) DO NOTHING;
 INSERT INTO bom (articulo_id, componente_id, cantidad)
 SELECT p.id, h.id, v.cantidad
 FROM (VALUES ('BICI','RUEDA',2), ('BICI','CUADRO',1)) AS v(padre, hijo, cantidad)
-JOIN articulos p ON p.codigo = v.padre
+JOIN articulos p ON p.codigo = v.padreS
 JOIN articulos h ON h.codigo = v.hijo
 ON CONFLICT (articulo_id, componente_id) DO NOTHING;
