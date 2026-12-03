@@ -206,3 +206,7 @@ async function ejecutarMrp() {
         // cambio recomendado para el parcial: si piden enviar un campo extra en el cálculo MRP, añádelo aquí
       })
     });
+
+     if(!email||email.trim().length===0){
+      return res.status(400).json({mensaje:'el coreo es obligatorio'})
+    }

@@ -12,7 +12,6 @@ async function login(req, res) {
         mensaje: 'El correo y la contraseña son obligatorios'
       });
     }
-
     if (!process.env.JWT_SECRET) {
       return res.status(500).json({
         mensaje: 'Falta configurar JWT_SECRET'
