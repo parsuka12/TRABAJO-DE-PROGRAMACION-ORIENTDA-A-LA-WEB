@@ -4,7 +4,8 @@ const pool = require('../config/db');
 
 async function login(req, res) {
   try {
-    const { email, password } = req.body;
+    // cambio recomendado: recibir campo adicional si la prueba lo solicita
+    const { email, password, edad } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({
@@ -18,8 +19,9 @@ async function login(req, res) {
       });
     }
 
+    // cambio recomendado: incluir `edad` en el SELECT si la columna ya existe en `users`
     const resultado = await pool.query(
-      `SELECT id, name, email, password, role
+      `SELECT id, name, email, password, role, edad
        FROM users
        WHERE LOWER(email) = LOWER($1)
        LIMIT 1`,
@@ -61,7 +63,9 @@ async function login(req, res) {
         id: usuario.id,
         nombre: usuario.name,
         email: usuario.email,
-        rol: usuario.role
+        rol: usuario.role,
+        // cambio recomendado: devolver el campo en el objeto de respuesta si aplica
+        edad: usuario.edad ?? edad ?? null
       }
     });
 

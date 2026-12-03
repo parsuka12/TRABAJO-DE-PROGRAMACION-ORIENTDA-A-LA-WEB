@@ -27,6 +27,8 @@ const manejarErrorValidacion = (error, res) => {
 
 async function listarDemandas(req, res) {
   try {
+    // cambio recomendado para el parcial: si piden filtrar por un campo adicional en query,
+    // agrégalo aquí y pásalo en `filtros` a `modelo.obtenerDemandas`
     const { articuloId, periodo } = req.query;
     const filtros = {};
     if (articuloId) filtros.articuloId = Number(articuloId);
@@ -61,6 +63,8 @@ async function obtenerDemanda(req, res) {
 
 async function crearDemanda(req, res) {
   try {
+    // cambio recomendado para el parcial: añade campos/reglas nuevos en `validarCrearDemanda`
+    // (validations/demandas.validation.js) y en `modelo.crearDemanda` (models/model.js)
     const datos = validarCrearDemanda(req.body);
     const demanda = await modelo.crearDemanda(datos);
 
@@ -80,6 +84,9 @@ async function crearDemanda(req, res) {
 async function actualizarDemanda(req, res) {
   try {
     const { id } = validarIdParam(req.params);
+
+    // cambio recomendado para el parcial: si piden validar un campo o límite al editar demanda,
+    // actualízalo en `validarActualizarDemanda` y en `modelo.actualizarDemanda`
     const datos = validarActualizarDemanda(req.body);
 
     const demanda = await modelo.actualizarDemanda(id, datos);
@@ -186,6 +193,8 @@ async function obtenerRecepcion(req, res) {
 
 async function crearRecepcion(req, res) {
   try {
+    // cambio recomendado para el parcial: si añaden campos o validaciones en recepciones,
+    // actualízalo en `validarCrearRecepcion` y en `modelo.crearRecepcion`
     const datos = validarCrearRecepcion(req.body);
     const recepcion = await modelo.crearRecepcion(datos);
 
@@ -205,6 +214,9 @@ async function crearRecepcion(req, res) {
 async function actualizarRecepcion(req, res) {
   try {
     const { id } = validarIdParam(req.params);
+
+    // cambio recomendado para el parcial: ajusta reglas/campos en `validarActualizarRecepcion`
+    // y en `modelo.actualizarRecepcion` si la prueba toca edición de recepciones
     const datos = validarActualizarRecepcion(req.body);
 
     const recepcion = await modelo.actualizarRecepcion(id, datos);

@@ -35,9 +35,31 @@ function requireRole(role) {
         mensaje: 'No tienes permisos para realizar esta acción'
       });
     }
-
     next();
   };
 }
 
-module.exports = { auth, requireRole };
+// cambio recomendado: middleware independiente para validar campos de entrada
+function validateAge(req, res, next) {
+  const { edad } = req.body;
+
+  // Si exige que el campo venga y cumpla una regla (ejemplo: número mayor a 25)
+  if (edad === undefined || edad === null || edad === '') {
+    return res.status(400).json({
+      mensaje: 'La edad es obligatoria'
+    });
+  }
+
+  const ageNumber = Number(edad);
+  if (!Number.isInteger(ageNumber) || ageNumber <= 25) {
+    return res.status(400).json({
+      mensaje: 'La edad debe ser un número entero mayor a 25'
+    });
+  }
+
+  req.body.edad = ageNumber;
+  next();
+}
+
+// cambio recomendado : exportar validateAge junto con auth y requireRole
+module.exports = { auth, requireRole, validateAge };

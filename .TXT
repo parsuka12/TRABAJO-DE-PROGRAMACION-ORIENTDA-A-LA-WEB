@@ -1,0 +1,208 @@
+<h3>Demandas de producción</h3>
+
+<div class="barra-busqueda">
+  <select id="articuloDemanda">
+    <option value="BICI">BICI - Bicicleta</option>
+    <option value="RUEDA">RUEDA - Rueda</option>
+  </select>
+
+  <input
+    id="cantidadDemanda"
+    type="number"
+    min="1"
+    placeholder="Cantidad"
+  >
+
+  <input
+    id="periodoDemanda"
+    type="number"
+    min="1"
+    placeholder="Período"
+  >
+
+  <!-- cambio recomendado para el parcial: si piden un campo nuevo en demandas, agrega aquí su <input> o <select> con límites -->
+
+  <button type="button" onclick="agregarDemanda()">
+    Agregar demanda
+  </button>
+</div>
+
+// Agregar y guardar una demanda en PostgreSQL
+async function agregarDemanda() {
+  const codigo = $('articuloDemanda').value;
+  const cantidad = Number($('cantidadDemanda').value);
+  const periodo = Number($('periodoDemanda').value);
+  const horizonte = Number($('horizonteMrp').value);
+  // cambio recomendado para el parcial: lee aquí el valor del nuevo campo del formulario (ej. const extra = Number($('campoExtra').value);)
+
+  if (!Number.isInteger(cantidad) || cantidad <= 0) {
+    alert('La cantidad debe ser un entero mayor que cero.');
+    return;
+  }
+
+  if (!Number.isInteger(periodo) || periodo < 1 || periodo > horizonte) {
+    alert('El período debe estar dentro del horizonte de planificación.');
+    return;
+  }
+
+  // cambio recomendado para el parcial: agrega aquí la validación rápida del nuevo campo antes del fetch
+  // (ej. if (!Number.isInteger(extra) || extra <= 0) { alert('...'); return; })
+
+  const articulo = articulosCargados.find(
+    a => String(a.codigo) === codigo
+  );
+
+  if (!articulo) {
+    alert('No se encontró el artículo seleccionado.');
+    return;
+  }
+
+  try {
+    const respuesta = await apiFetch('/api/demandas', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        articulo_id: Number(articulo.id),
+        periodo: periodo,
+        cantidad: cantidad
+        // cambio recomendado para el parcial: incluye aquí el nuevo campo en el body del POST
+      })
+    });
+
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok) {
+      throw new Error(resultado.mensaje || 'No se pudo guardar la demanda.');
+    }
+
+    demandasMRP.push({
+      id: Number(resultado.demanda.id),
+      item: codigo,
+      periodo: periodo,
+      qty: cantidad
+      // cambio recomendado para el parcial: guarda también el campo aquí si se usa en demandasMRP o ejecutarMrp
+    });
+
+    mostrarDemandas();
+
+    $('cantidadDemanda').value = '';
+    $('periodoDemanda').value = '';
+    // cambio recomendado para el parcial: limpia aquí el valor del nuevo input tras guardar
+
+    $('mrpMsg').className = 'ok';
+    $('mrpMsg').textContent = 'Demanda guardada correctamente en PostgreSQL.';
+
+  } catch (error) {
+    $('mrpMsg').className = 'err';
+    $('mrpMsg').textContent = error.message;
+  }
+}
+// Agregar y guardar una demanda en PostgreSQL
+async function agregarDemanda() {
+  const codigo = $('articuloDemanda').value;
+  const cantidad = Number($('cantidadDemanda').value);
+  const periodo = Number($('periodoDemanda').value);
+  const horizonte = Number($('horizonteMrp').value);
+  // cambio recomendado para el parcial: lee aquí el valor del nuevo campo del formulario (ej. const extra = Number($('campoExtra').value);)
+
+  if (!Number.isInteger(cantidad) || cantidad <= 0) {
+    alert('La cantidad debe ser un entero mayor que cero.');
+    return;
+  }
+
+  if (!Number.isInteger(periodo) || periodo < 1 || periodo > horizonte) {
+    alert('El período debe estar dentro del horizonte de planificación.');
+    return;
+  }
+
+  // cambio recomendado para el parcial: agrega aquí la validación rápida del nuevo campo antes del fetch
+  // (ej. if (!Number.isInteger(extra) || extra <= 0) { alert('...'); return; })
+
+  const articulo = articulosCargados.find(
+    a => String(a.codigo) === codigo
+  );
+
+  if (!articulo) {
+    alert('No se encontró el artículo seleccionado.');
+    return;
+  }
+
+  try {
+    const respuesta = await apiFetch('/api/demandas', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        articulo_id: Number(articulo.id),
+        periodo: periodo,
+        cantidad: cantidad
+        // cambio recomendado para el parcial: incluye aquí el nuevo campo en el body del POST
+      })
+    });
+
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok) {
+      throw new Error(resultado.mensaje || 'No se pudo guardar la demanda.');
+    }
+
+    demandasMRP.push({
+      id: Number(resultado.demanda.id),
+      item: codigo,
+      periodo: periodo,
+      qty: cantidad
+      // cambio recomendado para el parcial: guarda también el campo aquí si se usa en demandasMRP o ejecutarMrp
+    });
+
+    mostrarDemandas();
+
+    $('cantidadDemanda').value = '';
+    $('periodoDemanda').value = '';
+    // cambio recomendado para el parcial: limpia aquí el valor del nuevo input tras guardar
+
+    $('mrpMsg').className = 'ok';
+    $('mrpMsg').textContent = 'Demanda guardada correctamente en PostgreSQL.';
+
+  } catch (error) {
+    $('mrpMsg').className = 'err';
+    $('mrpMsg').textContent = error.message;
+  }
+}
+async function ejecutarMrp() {
+  const campo = $('horizonteMrp');
+  const msg = $('mrpMsg');
+  const cont = $('mrpResultado');
+  const horizonte = Number(campo.value);
+
+  msg.className = '';
+  msg.textContent = '';
+  cont.innerHTML = '';
+
+  // cambio recomendado para el parcial: si cambian el rango de horizonte en el frontend (ej. 1 a 52), ajústalo aquí
+  if (!Number.isInteger(horizonte) || horizonte < 1 || horizonte > 60) {
+    msg.className = 'err';
+    msg.textContent = 'El horizonte debe ser un entero entre 1 y 60.';
+    return;
+  }
+  if (demandasMRP.length === 0) {
+    msg.className = 'err';
+    msg.textContent = 'Debes agregar al menos una demanda antes de calcular.';
+    return;
+  }
+  msg.textContent = 'Calculando materiales...';
+
+  try {
+    const respuesta = await apiFetch('/api/mrp/run', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        horizonte,
+        demanda: demandasMRP
+        // cambio recomendado para el parcial: si piden enviar un campo extra en el cálculo MRP, añádelo aquí
+      })
+    });

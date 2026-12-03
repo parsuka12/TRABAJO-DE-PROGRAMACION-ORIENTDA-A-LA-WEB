@@ -105,6 +105,8 @@ async function obtenerArbolBom(req, res) {
 // Crear una relación BOM
 async function crearBom(req, res) {
   try {
+    // cambio recomendado para el parcial: si agregan un campo extra al crear BOM,
+    // inclúyelo en `validarCrearBom` (validations/bom.validation.js) y en `modelo.crearBom`
     const datos = validarCrearBom(req.body);
 
     const bom = await modelo.crearBom(datos);
@@ -126,6 +128,9 @@ async function crearBom(req, res) {
 async function actualizarBom(req, res) {
   try {
     const { id } = validarBomIdParam(req.params);
+
+    // cambio recomendado para el parcial: si piden validar más campos o cambiar límites al actualizar,
+    // ajústalo en `validarActualizarBom` (validations/bom.validation.js) y pasa `datos` a `modelo.actualizarBom`
     const { cantidad } = validarActualizarBom(req.body);
 
     const bom = await modelo.actualizarBom(id, cantidad);
